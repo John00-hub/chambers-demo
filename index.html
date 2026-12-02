@@ -246,6 +246,27 @@ footer{background:var(--ink);color:#A8A69D;padding:40px 0 30px;border-top:3px so
 
 <script>
 (function(){
+  /* One preview has been withdrawn. The engine stays live for every other
+     firm; only this one is closed. */
+  var WITHDRAWN = 'adeniyi odunsi & co';
+  var _raw = new URLSearchParams(location.search).get('f') || '';
+  if (_raw.replace(/\s+/g,' ').trim().toLowerCase() === WITHDRAWN) {
+    document.documentElement.innerHTML =
+      '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<meta name="robots" content="noindex, nofollow, noarchive"><title>Page not available</title>' +
+      '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px;background:#F7F4EE;' +
+      'color:#12211C;font-family:Georgia,serif;line-height:1.6;text-align:center}' +
+      'h1{font-size:1.6rem;font-weight:400;margin:0 0 14px}p{color:#6B6A64;margin:0 0 10px;font-size:.98rem}' +
+      '.r{width:56px;height:1px;background:#A98B45;margin:0 auto 28px}' +
+      '.s{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#A98B45;margin-top:28px;' +
+      'font-family:Arial,sans-serif;font-weight:600}</style></head>' +
+      '<body><main><div class="r"></div><h1>This preview is no longer available.</h1>' +
+      '<p>The preview that used to live at this address has been withdrawn.</p>' +
+      '<p>Please ask the sender for the current copy.</p>' +
+      '<p class="s">Acefields Attorneys</p></main></body>';
+    return;
+  }
+
   var q = new URLSearchParams(location.search);
   function g(k, d){ var v = q.get(k); return (v && v.trim()) ? v.trim() : d; }
 
